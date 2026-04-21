@@ -15,6 +15,9 @@ class StudentClassroomController extends Controller
         }
 
         $materials = $classroom->materials()->latest()->get();
-        return view('student.classrooms.show', compact('classroom', 'materials'));
+        $assignments = $classroom->assignments()->latest()->get();
+        $quizzes = $classroom->quizzes()->latest()->get();
+        
+        return view('student.classrooms.show', compact('classroom', 'materials', 'assignments', 'quizzes'));
     }
 }
